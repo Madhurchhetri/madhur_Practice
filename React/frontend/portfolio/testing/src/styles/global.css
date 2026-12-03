@@ -1,0 +1,76 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --black: #080408;
+  --maroon: #350019;
+  --deep-pink: #780039;
+  --brand-pink: #d91264;
+  --white: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+html {
+  scroll-behavior: auto;
+  scroll-padding-top: 82px;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0;
+
+  background: var(--black);
+  color: var(--white);
+  overflow-x: hidden;
+}
+
+/* Headings */
+
+h1,
+h2,
+h3 {
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  line-height: 1em;
+  letter-spacing: -1.5px;
+  word-spacing: 5px;
+}
+
+/* Body / Paragraph */
+
+p {
+  font-family: "Poppins", sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0;
+}
+
+/* Buttons and Links */
+
+button,
+a {
+  font-family: "Poppins", sans-serif;
+}
+
+a {
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--brand-pink);
+  color: white;
+}
+
+@media (max-width: 900px) {
+  html {
+    scroll-padding-top: 75px;
+  }
+}
