@@ -12,6 +12,7 @@ import WhatWeSell from "./components/WhatWeSell";
 import SocialMedia from "./components/SocialMedia";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
+import YouTubeShowcase from "./components/YouTubeShowcase";
 
 function App() {
   useSmoothScroll();
@@ -25,6 +26,7 @@ function App() {
         {/* Next sections will come here */}
         <BrandMarquee/>
         <About/>
+        <YouTubeShowcase/>
         <Achievements />
         <Goals/>
         <ParallaxSection/>

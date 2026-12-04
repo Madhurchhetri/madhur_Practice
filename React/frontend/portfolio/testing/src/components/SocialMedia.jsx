@@ -3,6 +3,7 @@ import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import AnimatedText from "./AnimatedText";
+import { FaInstagram, FaTiktok, FaFacebookF, FaYoutube, } from "react-icons/fa";
 import "../styles/SocialMedia.css";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -11,7 +12,7 @@ const socials = [
   {
     name: "Instagram",
     handle: "Honey Arora",
-    short: "IG",
+    short : FaInstagram,
     description: "Explore our latest updates and lifestyle.",
     url: "https://www.instagram.com/honey.dubaiproperties?xtok=cWczZHd1cW5yM3pp",
     className: "instagram",
@@ -19,7 +20,7 @@ const socials = [
   {
     name: "TikTok",
     handle: "Honey Arora",
-    short: "♪",
+    short: FaTiktok,
     description: "Connect with us professionally.",
     url: "https://www.tiktok.com/@honey_dubaiproperties?_r=1&_t=ZS-9BCcSHSJtoL",
     className: "linkedin",
@@ -27,7 +28,7 @@ const socials = [
   {
     name: "Facebook",
     handle: "Honey Arora",
-    short: "f",
+    short: FaFacebookF,
     description: "Stay connected with our community.",
     url: "https://www.facebook.com/share/1CLepBmrhE/?mibextid=wwXIfr",
     className: "facebook",
@@ -35,7 +36,7 @@ const socials = [
   {
     name: "YouTube",
     handle: "Honey Arora",
-    short: "▶",
+    short: FaYoutube,
     description: "Watch our property tours and videos.",
     url: "https://youtube.com/@honey_dubaiproperties?si=djpwgvcNgQFVkO_l",
     className: "youtube",
@@ -136,7 +137,7 @@ const SocialMedia = () => {
               <div className="social-card-top">
 
                 <div className="social-icon">
-                  {social.short}
+                  <social.short/>
                 </div>
 
                 <span className="social-arrow">
