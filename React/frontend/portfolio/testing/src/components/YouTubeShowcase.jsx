@@ -4,6 +4,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { FaYoutube, FaPlay, FaArrowRight } from "react-icons/fa";
 import "../styles/YouTubeShowcase.css";
+import AnimatedText from "./AnimatedText";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -82,7 +83,7 @@ const YouTubeShowcase = () => {
             );
           };
 
-          reveal(".youtube-heading", { y: 35 });
+          // reveal(".youtube-heading", { y: 35 });
           reveal(".youtube-intro", {
             trigger: ".youtube-main",
             y: 40,
@@ -127,16 +128,24 @@ const YouTubeShowcase = () => {
             WATCH OUR WORLD
           </div>
 
-          <h2>
-            BEYOND THE
-            <span> PROPERTY.</span>
-          </h2>
+          <AnimatedText
+           text="BEYOND THE "
+            as="h2"
+            className="youtube-animated-heading"
+            stagger={0.025}
+            />
 
-          <p>
-            Explore Dubai's finest properties, discover inspiring
-            communities and experience the world of real estate
-            through our videos.
-          </p>
+            <AnimatedText
+           text="PROPERTY. "
+            as="span"
+            className="youtube-animated-heading text-[#d91264]"
+            stagger={0.025}
+            />
+
+            <AnimatedText
+           text="Explore Dubai's finest properties, discover inspiring communities and experience the world of real estate through our videos. "
+            as="p"
+            />
         </div>
 
         {/* MAIN FEATURED AREA */}

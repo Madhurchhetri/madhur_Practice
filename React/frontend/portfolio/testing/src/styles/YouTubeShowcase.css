@@ -63,15 +63,27 @@
   background: #ffd900;
 }
 
-.youtube-heading h2 {
+/* ANIMATED HEADING */
+
+.youtube-animated-heading {
+  display: block;
+  width: 100%;
   font-size: clamp(38px, 6vw, 76px);
   line-height: 0.98;
   letter-spacing: -2.5px;
-  font-weight: 700;
+  font-weight: 600;
   margin: 0;
+  overflow: visible;
 }
 
-.youtube-heading h2 span {
+/* Individual animated characters */
+.youtube-animated-heading > .animated-character {
+  display: inline-block;
+  will-change: transform, opacity, filter;
+}
+
+/* Highlighted PROPERTY text */
+.youtube-animated-heading > span:not(.animated-character) {
   color: #d91264;
 }
 
@@ -574,7 +586,7 @@
     width: 90%;
   }
 
-  .youtube-heading h2 {
+  .youtube-animated-heading {
     font-size: clamp(36px, 10vw, 52px);
     letter-spacing: -1.5px;
   }
@@ -651,8 +663,9 @@
 /* SMALL MOBILE */
 
 @media (max-width: 360px) {
-  .youtube-heading h2 {
+  .youtube-animated-heading {
     font-size: 34px;
+    letter-spacing: -1.2px;
   }
 
   .youtube-intro h3 {
