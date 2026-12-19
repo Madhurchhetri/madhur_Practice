@@ -1,0 +1,725 @@
+
+/* =====================================
+   CINEMATIC EXPERIENCE
+===================================== */
+
+.cinematic-experience {
+  position: relative;
+  width: 100%;
+  height: 400vh;
+  background: #090b0d;
+}
+
+.cinematic-stage {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 600px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #090b0d;
+  color: #e8e1d5;
+}
+
+/* =====================================
+   NAVBAR
+===================================== */
+
+.cinematic-navbar {
+  position: absolute;
+  z-index: 20;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100px;
+  padding: 0 7%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar-brand {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-width: 160px;
+
+  color: #e8e1d5;
+  font-family: var(--font-body), sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.navbar-brand span {
+  display: inline-block;
+  white-space: nowrap;
+  visibility: hidden;
+  opacity: 0;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 38px;
+}
+
+.navbar-links a {
+  position: relative;
+  color: rgba(232, 225, 213, 0.7);
+
+  font-family: var(--font-body), sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+  text-decoration: none;
+
+  transition: color 0.3s ease;
+}
+
+.navbar-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -7px;
+  width: 0;
+  height: 1px;
+  background: #c6a66b;
+  transition: width 0.3s ease;
+}
+
+.navbar-links a:hover {
+  color: #c6a66b;
+}
+
+.navbar-links a:hover::after {
+  width: 100%;
+}
+
+.navbar-menu-label {
+  display: none;
+  color: #c6a66b;
+  font-family: var(--font-body), sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+/* =====================================
+   MAIN TITLE
+===================================== */
+
+.cinematic-title {
+  position: absolute;
+  z-index: 8;
+  top: 36%;
+  left: 50%;
+
+  width: max-content;
+  max-width: 95%;
+  margin: 0;
+  padding: 0;
+
+  transform: translate(-50%, -50%);
+  transform-origin: top left;
+
+  color: #e8e1d5;
+  font-family: var(--font-heading), serif;
+  font-size: clamp(65px, 12vw, 165px);
+  font-weight: 500;
+  line-height: 0.85;
+  letter-spacing: -5px;
+  white-space: nowrap;
+
+  will-change: transform, opacity;
+}
+
+.title-rahul,
+.title-gupta {
+  display: inline-block;
+  white-space: nowrap;
+  will-change: transform, opacity, filter;
+}
+
+.title-rahul {
+  color: #e8e1d5;
+}
+
+.title-gupta {
+  color: #c6a66b;
+}
+
+/* =====================================
+   SCENE IMAGES
+===================================== */
+
+.scene-image {
+  position: absolute;
+  z-index: 4;
+  overflow: hidden;
+  background: #171b1d;
+
+  transform: translate(-50%, -50%);
+  will-change: left, top, width, height, transform, opacity, filter;
+}
+
+.scene-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-image {
+  left: 50%;
+  top: 52%;
+  width: 15vw;
+  height: 28vh;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.about-image {
+  left: 75%;
+  top: 52%;
+  width: 34vw;
+  height: 70vh;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.image-caption {
+  position: absolute;
+  z-index: 2;
+  left: 22px;
+  bottom: 22px;
+
+  color: #e8e1d5;
+  font-family: var(--font-body), sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  line-height: 1.5;
+  text-transform: uppercase;
+
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+}
+
+/* =====================================
+   COMMON CONTENT
+===================================== */
+
+.scene-content {
+  position: absolute;
+  z-index: 6;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  will-change: transform, opacity;
+}
+
+/* =====================================
+   HERO CONTENT
+===================================== */
+
+.hero-content {
+  left: 10%;
+  top: 50%;
+
+  width: 38%;
+  max-width: 510px;
+
+  transform: translateY(-50%);
+
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* =====================================
+   ABOUT CONTENT
+===================================== */
+
+.about-content {
+  position: absolute;
+  z-index: 6;
+
+  left: 58%;
+  top: clamp(135px, 24vh, 220px);
+
+  width: 38%;
+  max-width: 510px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  /* GSAP will control horizontal movement only */
+  transform: none;
+
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* =====================================
+   SECTION LABEL
+===================================== */
+
+.section-label {
+  display: inline-block;
+  margin-bottom: 28px;
+
+  color: #c6a66b;
+  font-family: var(--font-body), sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+/* =====================================
+   HEADINGS
+===================================== */
+
+.scene-content h2 {
+  margin: 0;
+  padding: 0;
+
+  color: #e8e1d5;
+  font-family: var(--font-heading), serif;
+  font-size: clamp(48px, 5.5vw, 82px);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -1.5px;
+  text-transform: uppercase;
+}
+
+.scene-content h2 span {
+  color: #c6a66b;
+}
+
+/* =====================================
+   PARAGRAPH
+===================================== */
+
+.scene-content p {
+  max-width: 420px;
+  margin: 28px 0 0;
+
+  color: rgba(232, 225, 213, 0.62);
+  font-family: var(--font-body), sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.9;
+  letter-spacing: 0.2px;
+}
+
+/* =====================================
+   CTA
+===================================== */
+
+.scene-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 24px;
+
+  margin-top: 38px;
+  padding-bottom: 10px;
+
+  border-bottom: 1px solid rgba(198, 166, 107, 0.65);
+
+  color: #e8e1d5;
+  font-family: var(--font-body), sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-decoration: none;
+
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.scene-cta span {
+  display: inline-block;
+  color: #c6a66b;
+  font-size: 18px;
+  line-height: 1;
+  transition: transform 0.3s ease;
+}
+
+.scene-cta:hover {
+  color: #c6a66b;
+  border-color: #c6a66b;
+}
+
+.scene-cta:hover span {
+  transform: translate(4px, -4px);
+}
+
+/* =====================================
+   SCENE COUNTER
+===================================== */
+
+.scene-counter {
+  position: absolute;
+  z-index: 10;
+  left: 7%;
+  bottom: 45px;
+
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  color: rgba(232, 225, 213, 0.55);
+  font-family: var(--font-body), sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.scene-counter span:first-child {
+  color: #c6a66b;
+}
+
+.counter-line {
+  width: 65px;
+  height: 1px;
+  background: rgba(198, 166, 107, 0.5);
+}
+
+/* =====================================
+   SCROLL INDICATOR
+===================================== */
+
+.scene-scroll {
+  position: absolute;
+  z-index: 10;
+  right: 7%;
+  bottom: 45px;
+
+  color: rgba(232, 225, 213, 0.5);
+  font-family: var(--font-body), sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+/* =====================================
+   END SECTION
+===================================== */
+
+.cinematic-end {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  padding: 150px 10%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+  background: #171b1d;
+  text-align: center;
+}
+
+.cinematic-end .section-label {
+  margin-bottom: 30px;
+}
+
+.cinematic-end h2 {
+  max-width: 1000px;
+  margin: 0;
+
+  color: #e8e1d5;
+  font-family: var(--font-heading), serif;
+  font-size: clamp(48px, 8vw, 110px);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -2px;
+  text-transform: uppercase;
+}
+
+/* =====================================
+   TABLET
+===================================== */
+
+@media (min-width: 769px) and (max-width: 1100px) {
+  .cinematic-navbar {
+    padding: 0 5%;
+  }
+
+  .navbar-links {
+    gap: 22px;
+  }
+
+  .cinematic-title {
+    font-size: clamp(70px, 12vw, 125px);
+    letter-spacing: -4px;
+  }
+
+  .hero-content {
+    left: 6%;
+    width: 42%;
+  }
+
+  .about-content {
+     left: 55%;
+    top: clamp(120px, 20vh, 190px);
+    width: 42%;
+  }
+
+  .scene-content h2 {
+    font-size: clamp(44px, 6vw, 68px);
+  }
+
+  .scene-content p {
+    max-width: 350px;
+    font-size: 12px;
+  }
+
+  .about-image {
+    width: 38vw;
+    height: 60vh;
+  }
+
+  .hero-image {
+    width: 18vw;
+  }
+}
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 768px) {
+  .cinematic-experience {
+    height: 400vh;
+  }
+
+  .cinematic-stage {
+    min-height: 560px;
+  }
+
+  .cinematic-navbar {
+    height: 75px;
+    padding: 0 6%;
+  }
+
+  .navbar-brand {
+    min-width: 130px;
+    font-size: 12px;
+    letter-spacing: 2.5px;
+  }
+
+  .navbar-links {
+    display: none;
+  }
+
+  .navbar-menu-label {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .cinematic-title {
+    top: 28%;
+    left: 50%;
+    max-width: 95%;
+    font-size: clamp(48px, 11.5vw, 88px);
+    letter-spacing: -3px;
+  }
+
+  /* Mobile images */
+
+  .hero-image {
+    left: 50%;
+    top: 38%;
+    width: 28vw;
+    height: 20vh;
+  }
+
+  .about-image {
+    left: 50%;
+    top: 34%;
+    width: 65vw;
+    height: 34vh;
+  }
+
+  .image-caption {
+    left: 12px;
+    bottom: 12px;
+    font-size: 7px;
+    letter-spacing: 1.2px;
+  }
+
+  /* Hero content */
+
+  .hero-content {
+    left: 7%;
+    top: 65%;
+    bottom: auto;
+
+    width: 86%;
+    max-width: none;
+
+    transform: none;
+  }
+
+  /* About content */
+
+  .about-content {
+    left: 7%;
+    top: 62%;
+    bottom: auto;
+
+    width: 86%;
+    max-width: none;
+
+    transform: none;
+  }
+
+  .section-label {
+    margin-bottom: 18px;
+    font-size: 8px;
+    letter-spacing: 2.2px;
+  }
+
+  .scene-content h2 {
+    font-size: clamp(42px, 10vw, 65px);
+    line-height: 0.98;
+    letter-spacing: -1px;
+  }
+
+  .scene-content p {
+    max-width: 100%;
+    margin-top: 18px;
+    font-size: 11px;
+    line-height: 1.8;
+  }
+
+  .scene-cta {
+    gap: 16px;
+    margin-top: 25px;
+    padding-bottom: 8px;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+  }
+
+  .scene-cta span {
+    font-size: 16px;
+  }
+
+  /* Indicators */
+
+  .scene-counter {
+    left: 6%;
+    bottom: 25px;
+    gap: 10px;
+    font-size: 8px;
+  }
+
+  .counter-line {
+    width: 38px;
+  }
+
+  .scene-scroll {
+    right: 6%;
+    bottom: 25px;
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  /* End section */
+
+  .cinematic-end {
+    min-height: 80vh;
+    padding: 100px 7%;
+  }
+
+  .cinematic-end h2 {
+    font-size: clamp(42px, 10vw, 68px);
+  }
+}
+
+/* =====================================
+   SMALL MOBILE
+===================================== */
+
+@media (max-width: 480px) {
+  .cinematic-navbar {
+    height: 65px;
+  }
+
+  .cinematic-title {
+    font-size: clamp(43px, 11vw, 58px);
+    letter-spacing: -2.5px;
+  }
+
+  .hero-content,
+  .about-content {
+    left: 7%;
+    width: 86%;
+  }
+
+  .hero-content {
+    top: 63%;
+  }
+
+  .about-content {
+    left: 7%;
+    top: 60%;
+    bottom: auto;
+    width: 86%;
+  }
+
+  .scene-content h2 {
+    font-size: clamp(39px, 10vw, 52px);
+  }
+
+  .scene-content p {
+    font-size: 10px;
+  }
+
+  .hero-image,
+  .about-image {
+    height: 30vh;
+  }
+
+  .about-image {
+    width: 72vw;
+  }
+
+  .scene-counter,
+  .scene-scroll {
+    bottom: 20px;
+  }
+
+  .scene-scroll {
+    font-size: 6px;
+  }
+}
+
+/* =====================================
+   REDUCED MOTION
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-links a,
+  .navbar-links a::after,
+  .scene-cta,
+  .scene-cta span {
+    transition: none;
+  }
+}

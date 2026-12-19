@@ -1,0 +1,16 @@
+
+.scroll-reveal-text {
+  display: block;
+  width: 100%;
+}
+
+.scroll-reveal-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.scroll-reveal-char {
+  display: inline-block;
+  will-change: transform, opacity, filter;
+  transform-origin: center;
+}
