@@ -1,10 +1,10 @@
-
 "use client";
 
 import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import Navbar from "@/components/layout/Navbar";
 
 import "./CinematicExperience.css";
 
@@ -17,6 +17,7 @@ export default function CinematicExperience() {
   const rahulRef = useRef(null);
   const guptaRef = useRef(null);
   const logoRef = useRef(null);
+  const navbarRef = useRef(null);
 
   const heroImageRef = useRef(null);
   const aboutImageRef = useRef(null);
@@ -31,6 +32,7 @@ export default function CinematicExperience() {
       const createTimeline = (isMobile = false) => {
         const title = titleRef.current;
         const logo = logoRef.current;
+        const navbar = navbarRef.current;
 
         const rahul = rahulRef.current;
         const gupta = guptaRef.current;
@@ -57,6 +59,15 @@ export default function CinematicExperience() {
         // =================================
         // INITIAL STATES
         // =================================
+
+        gsap.set(navbar, {
+          autoAlpha: 0,
+          y: 0,
+        });
+
+        gsap.set(logo, {
+          autoAlpha: 0,
+        });
 
         gsap.set(title, {
           autoAlpha: 1,
@@ -136,7 +147,7 @@ export default function CinematicExperience() {
             filter: "blur(0px)",
             duration: 1.2,
           },
-          0.2
+          0.2,
         );
 
         intro.to(
@@ -147,7 +158,7 @@ export default function CinematicExperience() {
             filter: "blur(0px)",
             duration: 1.2,
           },
-          0.2
+          0.2,
         );
 
         // =================================
@@ -191,16 +202,29 @@ export default function CinematicExperience() {
             ease: "none",
             duration: 0.22,
           },
-          0
+          0,
+        );
+
+        // Navbar and logo appear together
+
+        timeline.to(
+          navbar,
+          {
+            autoAlpha: 1,
+            duration: 0.08,
+            ease: "none",
+          },
+          0.22,
         );
 
         timeline.to(
           logo,
           {
             autoAlpha: 1,
-            duration: 0.02,
+            duration: 0.08,
+            ease: "none",
           },
-          0.22
+          0.22,
         );
 
         // ---------------------------------
@@ -219,7 +243,7 @@ export default function CinematicExperience() {
             ease: "none",
             duration: 0.3,
           },
-          0.22
+          0.22,
         );
 
         // ---------------------------------
@@ -235,7 +259,7 @@ export default function CinematicExperience() {
             ease: "none",
             duration: 0.2,
           },
-          0.32
+          0.32,
         );
 
         // ---------------------------------
@@ -251,7 +275,7 @@ export default function CinematicExperience() {
             ease: "none",
             duration: 0.12,
           },
-          0.55
+          0.55,
         );
 
         // ---------------------------------
@@ -268,7 +292,7 @@ export default function CinematicExperience() {
             ease: "none",
             duration: 0.2,
           },
-          0.58
+          0.58,
         );
 
         // ---------------------------------
@@ -293,7 +317,7 @@ export default function CinematicExperience() {
             ease: "none",
             duration: 0.28,
           },
-          0.62
+          0.62,
         );
 
         // ---------------------------------
@@ -308,8 +332,49 @@ export default function CinematicExperience() {
             ease: "none",
             duration: 0.22,
           },
-          0.7
+          0.7,
         );
+
+        // =================================
+        // NAVBAR SCROLL DIRECTION
+        // =================================
+
+        let lastDirection = 0;
+
+        const navbarRevealProgress = 0.22 / timeline.duration();
+
+        timeline.eventCallback("onUpdate", () => {
+          const trigger = timeline.scrollTrigger;
+
+          if (!trigger) return;
+
+          // Navbar cannot hide before logo appears
+          if (timeline.progress() < navbarRevealProgress) return;
+
+          const direction = trigger.direction;
+
+          // Scroll UP = Hide navbar
+          if (direction === -1 && lastDirection !== -1) {
+            gsap.to(navbar, {
+              y: -110,
+              duration: 0.35,
+              ease: "power3.out",
+              overwrite: "auto",
+            });
+          }
+
+          // Scroll DOWN = Show navbar
+          if (direction === 1 && lastDirection !== 1) {
+            gsap.to(navbar, {
+              y: 0,
+              duration: 0.35,
+              ease: "power3.out",
+              overwrite: "auto",
+            });
+          }
+
+          lastDirection = direction;
+        });
 
         // =================================
         // CLEANUP
@@ -329,30 +394,16 @@ export default function CinematicExperience() {
     },
     {
       scope: sceneRef,
-    }
+    },
   );
 
   return (
     <>
       <section className="cinematic-experience" ref={sceneRef}>
         <div className="cinematic-stage">
-
           {/* NAVBAR */}
 
-          <header className="cinematic-navbar">
-            <a href="#home" className="navbar-brand">
-              <span ref={logoRef}>RAHUL GUPTA</span>
-            </a>
-
-            <nav className="navbar-links">
-              <a href="#home">HOME</a>
-              <a href="#about">ABOUT</a>
-              <a href="#properties">PROPERTIES</a>
-              <a href="#contact">CONTACT</a>
-            </nav>
-
-            <span className="navbar-menu-label">MENU +</span>
-          </header>
+          <Navbar navbarRef={navbarRef} logoRef={logoRef} />
 
           {/* MAIN TITLE */}
 
@@ -367,18 +418,13 @@ export default function CinematicExperience() {
 
           {/* HERO IMAGE */}
 
-          <div
-            className="scene-image hero-image"
-            ref={heroImageRef}
-          >
+          <div className="scene-image hero-image" ref={heroImageRef}>
             <img
               src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=1200&q=85"
               alt="Rahul Gupta portrait"
             />
 
-            <span className="image-caption">
-              THE PERSON BEHIND THE VISION
-            </span>
+            <span className="image-caption">THE PERSON BEHIND THE VISION</span>
           </div>
 
           {/* HERO CONTENT */}
@@ -388,10 +434,9 @@ export default function CinematicExperience() {
             ref={heroContentRef}
             id="home"
           >
-            {/* <span className="section-label">
-              01 / INTRODUCTION
-            </span> */}
-
+            <div className="hero-label-slot">
+              {/* <span className="section-label">01 / INTRODUCTION</span> */}
+            </div>
             <h2>
               BEYOND
               <br />
@@ -401,9 +446,9 @@ export default function CinematicExperience() {
             </h2>
 
             <p>
-              Helping you discover exceptional properties
-              and make confident real estate decisions
-              through market expertise and personalized guidance.
+              Helping you discover exceptional properties and make confident
+              real estate decisions through market expertise and personalized
+              guidance.
             </p>
 
             <a href="#about" className="scene-cta">
@@ -413,10 +458,7 @@ export default function CinematicExperience() {
 
           {/* ABOUT IMAGE */}
 
-          <div
-            className="scene-image about-image"
-            ref={aboutImageRef}
-          >
+          <div className="scene-image about-image" ref={aboutImageRef}>
             <img
               src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1200&q=85"
               alt="Professional business meeting"
@@ -447,10 +489,9 @@ export default function CinematicExperience() {
             </h2>
 
             <p>
-              Real estate is more than buying and selling
-              properties. It is about understanding people,
-              building meaningful relationships and creating
-              opportunities that last.
+              Real estate is more than buying and selling properties. It is
+              about understanding people, building meaningful relationships and
+              creating opportunities that last.
             </p>
 
             <a href="#contact" className="scene-cta">
@@ -469,21 +510,11 @@ export default function CinematicExperience() {
           <div className="scene-scroll">
             SCROLL TO EXPLORE ↓
           </div> */}
-
         </div>
       </section>
 
       {/* NEXT SECTION */}
 
-      <section className="cinematic-end" id="contact">
-        <span className="section-label">
-          THE NEXT CHAPTER
-        </span>
-
-        <h2>
-          LET'S CREATE SOMETHING MEANINGFUL.
-        </h2>
-      </section>
     </>
   );
 }

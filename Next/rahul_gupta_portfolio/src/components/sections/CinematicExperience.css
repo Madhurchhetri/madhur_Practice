@@ -39,6 +39,11 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+
+   opacity: 0;
+  visibility: hidden;
+
+  will-change: transform, opacity;
 }
 
 .navbar-brand {
@@ -59,6 +64,7 @@
 
 .navbar-brand span {
   display: inline-block;
+  color: #e8e1d5;
   white-space: nowrap;
   visibility: hidden;
   opacity: 0;
@@ -242,6 +248,16 @@
 
   opacity: 0;
   visibility: hidden;
+}
+
+.hero-label-slot {
+  min-height: 43px;
+  width: 100%;
+  margin-bottom: 0;
+}
+
+.hero-label-slot .section-label {
+  margin-bottom: 0;
 }
 
 /* =====================================

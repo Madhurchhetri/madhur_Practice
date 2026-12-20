@@ -1,3 +1,4 @@
+import BrandMarquee from "@/components/animations/BrandMarquee";
 import ScrollRevealText from "@/components/animations/ScrollRevealText";
 import CinematicExperience from "@/components/sections/CinematicExperience";
 
@@ -29,6 +30,7 @@ export default function Home() {
         </div>
       </section> */}
       <CinematicExperience />
+      <BrandMarquee/>
    
     </main>
   );
