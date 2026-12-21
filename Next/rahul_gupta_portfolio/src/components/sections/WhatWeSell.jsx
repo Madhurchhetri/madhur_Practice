@@ -119,7 +119,7 @@ const WhatWeSell = () => {
             EXPLORE PROJECTS
           </div>
 
-          <div className="sell-category-list" id="projects">
+          <div className="sell-category-list" id="properties">
             {categories.map((category) => (
               <button
                 key={category}

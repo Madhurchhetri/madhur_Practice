@@ -1,5 +1,6 @@
 import BrandMarquee from "@/components/animations/BrandMarquee";
-import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
+// import Navbar from "@/components/layout/Navbar";
 // import ScrollRevealText from "@/components/animations/ScrollRevealText";
 import Achievements from "@/components/sections/Achievements";
 import CinematicExperience from "@/components/sections/CinematicExperience";
@@ -43,6 +44,7 @@ export default function Home() {
       <CinematicParallax/>
       <Testimonials/>
       <Contact/>
+      <Footer/>
    
     </main>
   );
