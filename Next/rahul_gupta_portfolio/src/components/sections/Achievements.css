@@ -1,0 +1,383 @@
+
+/* =====================================
+   ACHIEVEMENTS SECTION
+===================================== */
+
+.achievements-section {
+  position: relative;
+  width: 100%;
+  overflow: visible;
+  background: #090b0d;
+  color: #e8e1d5;
+  padding-top: 140px;
+}
+
+/* =====================================
+   INTRO / HEADING
+===================================== */
+
+.achievements-intro {
+  width: min(1100px, 86%);
+  margin: 0 auto;
+  padding-bottom: 70px;
+}
+
+.achievements-eyebrow {
+  display: block;
+  margin-bottom: 30px;
+  color: #c6a66b;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 3px;
+}
+
+.achievements-eyebrow span {
+  padding: 0 8px;
+  color: #77736b;
+}
+
+.achievements-heading {
+  display: block;
+  width: 100%;
+  margin: 0;
+  color: #e8e1d5;
+  font-family: var(--font-heading);
+  font-size: clamp(48px, 7.5vw, 108px);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -2px;
+}
+
+.achievements-heading-gold {
+  margin-top: 8px;
+  color: #c6a66b;
+}
+
+.achievement-description {
+  max-width: 510px;
+  margin-top: 30px;
+  color: #92908b;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.9;
+}
+
+/* =====================================
+   PINNED CARD STAGE
+===================================== */
+
+.achievement-pin-trigger {
+  position: relative;
+  width: 100%;
+  height: 300vh;
+  min-height: 0;
+  overflow: visible;
+}
+
+.achievement-stack-stage {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 620px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1400px;
+  overflow: visible;
+  isolation: isolate;
+}
+
+.achievement-stack {
+  position: relative;
+  width: min(900px, 78%);
+  height: min(510px, 68vh);
+  min-height: 390px;
+  transform-style: preserve-3d;
+}
+
+/* =====================================
+   ACHIEVEMENT CARD
+===================================== */
+
+.achievement-card {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(25px, 4vw, 55px);
+
+  border: 1px solid rgba(198, 166, 107, 0.28);
+  border-radius: 5px;
+
+  background:
+    radial-gradient(
+      circle at 85% 15%,
+      rgba(198, 166, 107, 0.12),
+      transparent 35%
+    ),
+    linear-gradient(135deg, #202321 0%, #111514 55%, #0d1010 100%);
+
+  box-shadow:
+    0 35px 100px rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+/* Card top */
+
+.achievement-card-top,
+.achievement-card-bottom {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.achievement-card-label {
+  color: #c6a66b;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+}
+
+.achievement-card-index {
+  color: #e8e1d5;
+  font-family: var(--font-heading);
+  font-size: 19px;
+}
+
+.achievement-card-index span {
+  color: #77736b;
+  font-size: 13px;
+}
+
+/* Card content */
+
+.achievement-card-main {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.achievement-number {
+  color: #e8e1d5;
+  font-family: var(--font-heading);
+  font-size: clamp(75px, 12vw, 150px);
+  font-weight: 500;
+  line-height: 0.9;
+  letter-spacing: -5px;
+}
+
+.achievement-card-copy {
+  max-width: 500px;
+}
+
+.achievement-card-copy h3 {
+  margin: 0;
+  color: #e8e1d5;
+  font-family: var(--font-heading);
+  font-size: clamp(23px, 3vw, 37px);
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.achievement-card-copy p {
+  max-width: 440px;
+  margin-top: 12px;
+  color: #a19e95;
+  font-family: var(--font-body);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* Card footer */
+
+.achievement-card-bottom {
+  padding-top: 20px;
+  border-top: 1px solid rgba(232, 225, 213, 0.13);
+  color: #8d8b82;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.achievement-card-symbol {
+  color: #c6a66b;
+  font-size: 20px;
+}
+
+/* Decorative gold circle */
+
+.achievement-card-decoration {
+  position: absolute;
+  right: -110px;
+  top: 50%;
+  width: 300px;
+  height: 300px;
+  border: 1px solid rgba(198, 166, 107, 0.13);
+  border-radius: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.achievement-card-decoration::before,
+.achievement-card-decoration::after {
+  content: "";
+  position: absolute;
+  inset: 22px;
+  border: 1px solid rgba(198, 166, 107, 0.1);
+  border-radius: 50%;
+}
+
+.achievement-card-decoration::after {
+  inset: 45px;
+}
+
+/* =====================================
+   TABLET
+===================================== */
+
+@media (max-width: 1024px) {
+  .achievements-section {
+    padding-top: 110px;
+  }
+
+  .achievement-stack {
+    width: 84%;
+    height: min(480px, 65vh);
+  }
+
+  .achievement-number {
+    font-size: clamp(80px, 13vw, 125px);
+  }
+}
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 768px) {
+  .achievements-section {
+    padding-top: 90px;
+  }
+
+  .achievements-intro {
+    width: 88%;
+    padding-bottom: 45px;
+  }
+
+  .achievements-eyebrow {
+    margin-bottom: 22px;
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .achievements-heading {
+    font-size: clamp(42px, 10vw, 72px);
+    letter-spacing: -1px;
+    line-height: 1;
+  }
+
+  .achievements-heading-gold {
+    margin-top: 5px;
+  }
+
+  .achievement-description {
+    max-width: 390px;
+    margin-top: 22px;
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  .achievement-stack-stage {
+    min-height: 540px;
+    height: 80svh;
+  }
+
+  .achievement-stack {
+    width: 88%;
+    height: min(440px, 65svh);
+    min-height: 360px;
+  }
+
+  .achievement-card {
+    padding: 25px 22px;
+  }
+
+  .achievement-card-label {
+    font-size: 8px;
+    letter-spacing: 1.5px;
+  }
+
+  .achievement-card-index {
+    font-size: 16px;
+  }
+
+  .achievement-number {
+    font-size: clamp(75px, 19vw, 115px);
+    letter-spacing: -3px;
+  }
+
+  .achievement-card-copy h3 {
+    font-size: clamp(24px, 6vw, 32px);
+  }
+
+  .achievement-card-copy p {
+    font-size: 11px;
+  }
+
+  .achievement-card-bottom {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  .achievement-card-symbol {
+    font-size: 16px;
+  }
+
+  .achievement-card-decoration {
+    right: -170px;
+    width: 260px;
+    height: 260px;
+  }
+}
+
+/* =====================================
+   SMALL MOBILE
+===================================== */
+
+@media (max-width: 380px) {
+  .achievement-stack {
+    width: 91%;
+    min-height: 340px;
+  }
+
+  .achievement-card {
+    padding: 21px 17px;
+  }
+
+  .achievement-card-bottom {
+    letter-spacing: 0.5px;
+  }
+}
+
+/* =====================================
+   REDUCED MOTION
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .achievement-card {
+    will-change: auto;
+  }
+}
