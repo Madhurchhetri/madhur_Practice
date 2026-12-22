@@ -354,7 +354,7 @@ export default function CinematicExperience() {
           const direction = trigger.direction;
 
           // Scroll UP = Hide navbar
-          if (direction === -1 && lastDirection !== -1) {
+          if (direction === 1 && lastDirection !== 1) {
             gsap.to(navbar, {
               y: -110,
               duration: 0.35,
@@ -364,7 +364,7 @@ export default function CinematicExperience() {
           }
 
           // Scroll DOWN = Show navbar
-          if (direction === 1 && lastDirection !== 1) {
+          if (direction === -1 && lastDirection !== -1) {
             gsap.to(navbar, {
               y: 0,
               duration: 0.35,
