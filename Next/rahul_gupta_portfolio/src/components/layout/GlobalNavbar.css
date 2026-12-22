@@ -1,0 +1,315 @@
+
+/* =========================================
+   GLOBAL NAVBAR
+   Premium | Responsive | GSAP Compatible
+========================================= */
+
+.global-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  min-height: 90px;
+  padding: 0 7%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  z-index: 99999;
+
+  background: rgba(8, 8, 8, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+
+  box-sizing: border-box;
+
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.35s ease,
+    visibility 0.35s ease;
+
+  will-change: transform;
+}
+
+/* =========================================
+   NAVBAR VISIBILITY
+========================================= */
+
+.global-navbar.global-navbar-visible {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.global-navbar.global-navbar-hidden {
+  transform: translate3d(0, -110%, 0);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* =========================================
+   BRAND / LOGO
+========================================= */
+
+.global-navbar .navbar-brand {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.global-navbar .global-navbar-logo {
+  display: block;
+
+  width: 135px;
+  height: auto;
+  max-height: 55px;
+
+  object-fit: contain;
+
+  transition: transform 0.35s ease;
+    opacity: 1;
+  visibility: visible;
+}
+
+.global-navbar .navbar-brand:hover .global-navbar-logo {
+  transform: scale(1.04);
+}
+
+/* =========================================
+   NAVIGATION LINKS
+========================================= */
+
+.global-navbar .navbar-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: clamp(28px, 4vw, 58px);
+}
+
+.global-navbar .navbar-links a {
+  position: relative;
+
+  display: inline-block;
+
+  color: rgba(255, 255, 255, 0.78);
+
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+
+  letter-spacing: 2px;
+  text-decoration: none;
+
+  padding: 10px 0;
+
+  transition:
+    color 0.3s ease,
+    opacity 0.3s ease;
+}
+
+/* Animated underline */
+
+.global-navbar .navbar-links a::after {
+  content: "";
+
+  position: absolute;
+  left: 0;
+  bottom: 3px;
+
+  width: 0;
+  height: 1px;
+
+  background: #c9a96e;
+
+  transition: width 0.35s ease;
+}
+
+.global-navbar .navbar-links a:hover {
+  color: #ffffff;
+}
+
+.global-navbar .navbar-links a:hover::after {
+  width: 100%;
+}
+
+/* =========================================
+   MENU LABEL
+========================================= */
+
+.global-navbar .navbar-menu-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #c9a96e;
+
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+
+  letter-spacing: 2px;
+
+  cursor: pointer;
+
+  white-space: nowrap;
+
+  transition:
+    color 0.3s ease,
+    letter-spacing 0.3s ease;
+}
+
+.global-navbar .navbar-menu-label:hover {
+  color: #ffffff;
+  letter-spacing: 3px;
+}
+
+/* =========================================
+   LARGE LAPTOPS
+========================================= */
+
+@media (min-width: 1440px) {
+  .global-navbar {
+    min-height: 100px;
+    padding: 0 9%;
+  }
+
+  .global-navbar .global-navbar-logo {
+    width: 150px;
+  }
+
+  .global-navbar .navbar-links {
+    gap: 65px;
+  }
+}
+
+/* =========================================
+   TABLETS
+========================================= */
+
+@media (max-width: 1024px) {
+  .global-navbar {
+    min-height: 82px;
+    padding: 0 5%;
+  }
+
+  .global-navbar .global-navbar-logo {
+    width: 115px;
+  }
+
+  .global-navbar .navbar-links {
+    gap: 25px;
+  }
+
+  .global-navbar .navbar-links a {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+  .global-navbar {
+    min-height: 75px;
+    padding: 0 6%;
+  }
+
+  .global-navbar .global-navbar-logo {
+    width: 105px;
+    max-height: 45px;
+  }
+
+  .global-navbar .navbar-links {
+    gap: 16px;
+  }
+
+  .global-navbar .navbar-links a {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .global-navbar .navbar-menu-label {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 540px) {
+  .global-navbar {
+    min-height: 70px;
+    padding: 0 5%;
+  }
+
+  .global-navbar .global-navbar-logo {
+    width: 90px;
+  }
+
+  .global-navbar .navbar-links {
+    gap: 12px;
+  }
+
+  .global-navbar .navbar-links a {
+    font-size: 8px;
+    letter-spacing: 0.5px;
+  }
+
+  .global-navbar .navbar-menu-label {
+    font-size: 8px;
+    letter-spacing: 0.5px;
+  }
+}
+
+/* =========================================
+   VERY SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+  .global-navbar {
+    padding: 0 4%;
+    min-height: 65px;
+  }
+
+  .global-navbar .global-navbar-logo {
+    width: 76px;
+  }
+
+  .global-navbar .navbar-links {
+    gap: 9px;
+  }
+
+  .global-navbar .navbar-links a {
+    font-size: 7px;
+    letter-spacing: 0;
+  }
+
+  .global-navbar .navbar-menu-label {
+    font-size: 7px;
+    letter-spacing: 0;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .global-navbar,
+  .global-navbar * {
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -275,7 +275,7 @@ const WhatWeSell = () => {
 
         {/* FOOTER */}
         <div className="sell-footer">
-          <span>HONEY ARORA — REAL ESTATE</span>
+          <span>RAHUL GUPTA — REAL ESTATE</span>
           <span>DISCOVER YOUR NEXT ADDRESS ↗</span>
         </div>
 

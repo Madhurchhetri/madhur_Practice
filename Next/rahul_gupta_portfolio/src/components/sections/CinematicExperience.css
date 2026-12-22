@@ -62,8 +62,11 @@
   white-space: nowrap;
 }
 
-.navbar-brand span {
-  display: inline-block;
+.navbar-brand .navbar-logo {
+    width: 150px;
+  height: auto;
+  object-fit: contain;
+  display: block;
   color: #e8e1d5;
   white-space: nowrap;
   visibility: hidden;

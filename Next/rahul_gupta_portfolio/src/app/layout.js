@@ -1,5 +1,7 @@
 import { Manrope, Cormorant_Garamond } from "next/font/google";
 import "./globals.css";
+import GlobalNavbar from "@/components/layout/GlobalNavbar";
+
 
 const manrope = Manrope({
   variable: "--font-manrope",
@@ -31,7 +33,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body className={`${manrope.variable} ${cormorant.variable}`}>
-     
+        <GlobalNavbar/>
         {children}
       </body>
     </html>

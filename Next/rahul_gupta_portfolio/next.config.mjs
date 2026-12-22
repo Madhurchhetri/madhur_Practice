@@ -3,6 +3,7 @@ const nextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+   devIndicators: false,
   images: {
     qualities: [75, 90],
   },

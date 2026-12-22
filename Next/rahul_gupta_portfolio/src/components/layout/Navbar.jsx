@@ -5,7 +5,12 @@ export default function Navbar({ navbarRef, logoRef }) {
   return (
     <header className="cinematic-navbar" ref={navbarRef}>
       <a href="#home" className="navbar-brand">
-        <span ref={logoRef}>RAHUL GUPTA</span>
+        <img
+          ref={logoRef}
+          src="/images/logo/logo4.png"
+          alt="Rahul Gupta"
+          className="navbar-logo"
+        />
       </a>
 
       <nav className="navbar-links">

@@ -149,7 +149,7 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="footer-bottom">
           <p>
-            © {new Date().getFullYear()} RAHUL GUPTA.
+            © 2026 RAHUL GUPTA.
             ALL RIGHTS RESERVED.
           </p>
 
